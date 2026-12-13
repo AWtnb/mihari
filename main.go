@@ -13,7 +13,6 @@ import (
 	"time"
 
 	"fyne.io/systray"
-	"github.com/gen2brain/beeep"
 )
 
 //go:embed icon.ico
@@ -171,7 +170,6 @@ func onReady() {
 	var (
 		busy    sync.Mutex
 		behinds []string
-		lastKey string
 	)
 
 	check := func() bool {
@@ -205,7 +203,6 @@ func onReady() {
 			mStatus.SetTitle(fmt.Sprintf("Up-to-date (%s%s)", now, suffix))
 			mUpdate.Hide()
 			systray.SetTooltip("ghqwatch: up-to-date" + suffix)
-			lastKey = ""
 			return 0 < res.failed
 		}
 		systray.SetIcon(iconOutOfDate)
@@ -215,10 +212,6 @@ func onReady() {
 
 		systray.SetTooltip(fmt.Sprintf("ghqwatch: %d updates available (%s)", len(res.behinds), joinFileNames(res.behinds, ", ")))
 
-		if key := strings.Join(res.behinds, "|"); key != lastKey {
-			lastKey = key
-			_ = beeep.Notify("ghqwatch", fmt.Sprintf("%d repositories have updates available:\n%s", len(res.behinds), joinFileNames(res.behinds, "\n")), "")
-		}
 		return 0 < res.failed
 	}
 
@@ -228,9 +221,8 @@ func onReady() {
 		}
 		targets := behinds
 		mStatus.SetTitle("Updating...")
-		ok := updateAll(targets)
+		updateAll(targets)
 		busy.Unlock()
-		_ = beeep.Notify("ghqwatch", fmt.Sprintf("Updated %d/%d repositories", ok, len(targets)), "")
 		check()
 	}
 
