@@ -1,4 +1,4 @@
-module github.com/AWtnb/ghqwatch
+module github.com/AWtnb/mihari
 
 go 1.26.5
 

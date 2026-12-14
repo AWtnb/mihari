@@ -170,8 +170,8 @@ func main() { systray.Run(onReady, nil) }
 
 func onReady() {
 	systray.SetIcon(iconUnchecked)
-	systray.SetTitle("ghqwatch")
-	systray.SetTooltip("ghqwatch")
+	systray.SetTitle("mihari")
+	systray.SetTooltip("mihari")
 
 	mStatus := systray.AddMenuItem("Unchecked", "")
 	mStatus.Disable()
@@ -204,7 +204,7 @@ func onReady() {
 		now := time.Now().Format("15:04")
 		if err != nil {
 			mStatus.SetTitle(fmt.Sprintf("ERROR (%s): %s", now, err))
-			systray.SetTooltip("ghqwatch: check failed")
+			systray.SetTooltip("mihari: check failed")
 			return true
 		}
 
@@ -217,7 +217,7 @@ func onReady() {
 			systray.SetIcon(iconNormal)
 			mStatus.SetTitle(fmt.Sprintf("Up-to-date (%s%s)", now, suffix))
 			mUpdate.Hide()
-			systray.SetTooltip("ghqwatch: up-to-date" + suffix)
+			systray.SetTooltip("mihari: up-to-date" + suffix)
 			return 0 < res.failed
 		}
 		systray.SetIcon(iconOutOfDate)
@@ -225,7 +225,7 @@ func onReady() {
 		mUpdate.SetTitle(fmt.Sprintf("Update %d", len(res.behinds)))
 		mUpdate.Show()
 
-		systray.SetTooltip(fmt.Sprintf("ghqwatch: %d updates available (%s)", len(res.behinds), joinFileNames(res.behinds, ", ")))
+		systray.SetTooltip(fmt.Sprintf("mihari: %d updates available (%s)", len(res.behinds), joinFileNames(res.behinds, ", ")))
 
 		return 0 < res.failed
 	}

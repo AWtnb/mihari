@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$Name = "ghqwatch",   # match the module name in go.mod
+    [string]$Name = "mihari",     # match the module name in go.mod
     [string]$Interval = "12h",    # check interval (e.g. 30m, 6h, 12h)
     [switch]$Console,             # build with console enabled (do not register or launch)
     [switch]$NoRegister,          # install only; do not register on startup

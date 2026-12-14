@@ -1,4 +1,4 @@
-# ghqwatch
+# mihari
 
 <img src="./icon.ico" alt="up-to-date" style="width:10%"></img>
 <img src="./icon-unchecked.ico" alt="unchecked" style="width:10%"></img>
@@ -43,7 +43,7 @@ powershell -nop .\build.ps1
 
 | オプション | 内容 |
 | --- | --- |
-| `-Name` | exe 名・モジュール名（既定: `ghqwatch`） |
+| `-Name` | exe 名・モジュール名（既定: `mihari`） |
 | `-Interval` | 定期チェック間隔（既定: `12h`）。`30m`、`6h`、`1h30m` などの形式 |
 | `-NoRegister` | ビルドのみ。スタートアップに登録しない |
 | `-Console` | コンソール付きでビルド。登録・起動しない。エラー出力を見たいとき |
@@ -71,7 +71,7 @@ powershell -nop .\build.ps1 -Interval 6h
 手動ビルド:
 
 ```cmd
-go build -ldflags "-X main.intervalText=12h -H=windowsgui" -o ghqwatch.exe .
+go build -ldflags "-X main.intervalText=12h -H=windowsgui" -o mihari.exe .
 ```
 
 `-H=windowsgui` を付けないと、起動時に黒いコンソール窓が出る。
