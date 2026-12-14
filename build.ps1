@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Name = "ghqwatch",   # match the module name in go.mod
+    [string]$Interval = "12h",    # check interval (e.g. 30m, 6h, 12h)
     [switch]$Console,             # build with console enabled (do not register or launch)
     [switch]$NoRegister,          # install only; do not register on startup
     [switch]$Unregister           # remove the startup shortcut (do not build)
@@ -54,7 +55,11 @@ go mod tidy
 Stop-Running
 
 # do not include -s -w because they tend to trigger false positives
-$ldflags = if ($Console) { "" } else { "-H=windowsgui" }
+$ldflagList = @("-X", "main.intervalText=$Interval")
+if (-not $Console) {
+    $ldflagList += "-H=windowsgui"
+}
+$ldflags = $ldflagList -join " "
 
 Write-Host "Installing $exe ..."
 go install -ldflags $ldflags .

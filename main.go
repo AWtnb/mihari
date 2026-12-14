@@ -25,10 +25,25 @@ var iconUnchecked []byte
 var iconOutOfDate []byte
 
 const (
-	interval   = 12 * time.Hour
 	retryAfter = 3 * time.Minute
 	workers    = 4
 )
+
+// The default value is 12 hours. You can override it at build time with -ldflags "-X main.intervalText=6h".
+var intervalText = "12h"
+
+// Interval is the parsed value of intervalText. If invalid, the default value is used.
+var interval = parseInterval(intervalText)
+
+// en: parseInterval converts a string to time.Duration. If the value is invalid or less than or equal to 0, it returns 12 hours.
+func parseInterval(s string) time.Duration {
+	const fallback = 12 * time.Hour
+	d, err := time.ParseDuration(s)
+	if err != nil || d <= 0 {
+		return fallback
+	}
+	return d
+}
 
 var errAllFailed = errors.New("fetch failed for all repositories (network unavailable?)")
 
