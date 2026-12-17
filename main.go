@@ -197,9 +197,12 @@ func onReady() {
 		defer mCheck.Enable()
 
 		systray.SetIcon(iconUnchecked)
+		systray.SetTooltip("mihari: checking...")
 
 		res, err := checkAll(func(d, t int) {
-			mStatus.SetTitle(fmt.Sprintf("Checking (%d/%d)", d, t))
+			title := fmt.Sprintf("Checking (%d/%d)", d, t)
+			mStatus.SetTitle(title)
+			systray.SetTooltip("mihari: " + strings.ToLower(title))
 		})
 		now := time.Now().Format("15:04")
 		if err != nil {
@@ -236,6 +239,7 @@ func onReady() {
 		}
 		targets := behinds
 		mStatus.SetTitle("Updating...")
+		systray.SetTooltip("mihari: updating...")
 		updateAll(targets)
 		busy.Unlock()
 		check()
